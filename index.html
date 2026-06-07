@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Games Portal</title>
+    <style>
+        :root {
+            --bg-dark: #150c4d;
+            --panel-bg: #8ec2f5;
+            --accent-cyan: #48bab1;
+            --accent-gold: #ffa400;
+            --text-dark: #111111;
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--panel-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: var(--text-dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-cyan);
+            color: var(--text-light);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(21, 12, 77, 0.8), var(--bg-dark));
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        header h1 span {
+            color: var(--accent-gold);
+        }
+
+        /* Main Layout Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section Cards */
+        .card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 3px ridge var(--accent-cyan);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            border-bottom: 2px solid var(--accent-cyan);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--panel-bg);
+        }
+
+        /* Games Grid Layout */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .game-item {
+            background-color: var(--panel-bg);
+            color: var(--text-dark);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .game-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-item h3 a {
+            color: var(--text-dark);
+            text-decoration: underline;
+            font-size: 20px;
+        }
+
+        .game-item p {
+            font-size: 14px;
+            margin: 10px 0;
+            flex-grow: 1;
+        }
+
+        /* Leaderboard and Updates Styling */
+        .leaderboard-list, .update-list {
+            list-style: none;
+        }
+
+        .leaderboard-list li {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b062b;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 4px ridge var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">👑 Royal Games RGV:6</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#how-to-play">How to Play</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Welcome to <span>Royal Games</span></h1>
+    <p>Explore, play, and dominate the leaderboard with over 27 custom games!</p>
+</header>
+
+<div class="container">
+    <!-- Left Main Content Column -->
+    <main>
+        <section id="games" class="card">
+            <h2>🎮 Top Games Center</h2>
+            <div class="games-grid">
+                <div class="game-item">
+                    <h3><a href="https://scratch.mit.edu/projects/456831439/" target="_blank">Get the Key!!</a></h3>
+                    <p>Use keyboard arrows to fetch the key and level up. Avoid walls and the orange monster!</p>
+                </div>
+                <div class="game-item">
+                    <h3><a href="https://studio.code.org/projects/flappy/eVY71HEPxsIXAnAEoAfP60fIZuoYIykk1POK85jw7Ec" target="_blank">Flappy Bird: Medium</a></h3>
+                    <p>Click the screen to flap your wings and navigate carefully through the gaps in the green pipes.</p>
+                </div>
+                <div class="game-item">
+                    <h3><a href="https://scratch.mit.edu/projects/490519447/" target="_blank">Catch the Red Apple</a></h3>
+                    <p>Drive your van or drag your mouse to safely harvest 25 red apples. Dodge the poisonous purple ones!</p>
+                </div>
+                <div class="game-item">
+                    <h3><a href="https://scratch.mit.edu/projects/543752434/" target="_blank">Do Not Crash the Ball</a></h3>
+                    <p>Navigate the ball left and right on your computer to squeeze cleanly through the gaps in the logs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-to-play" class="card">
+            <h2>👑 How to Play & Earn Rewards</h2>
+            <p><strong>Earn Tokens:</strong> Review any game below with your player name to start accumulating crowns!</p>
+            <br>
+            <p><strong>Achievements:</strong> Leave a love, a star, or comment with the exact date you completed a game to unlock special badges.</p>
+        </section>
+    </main>
+
+    <!-- Right Sidebar Content Column -->
+    <aside>
+        <div class="card">
+            <h2>🏆 Top 5 Royal Gamers</h2>
+            <ul class="leaderboard-list">
+                <li>🥇 Kyle</li>
+                <li>🥈 daylianstar1234</li>
+                <li>🥉 gunathilaka</li>
+                <li>⭐ fct1006</li>
+                <li>⭐ rosa</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>📢 Developer Chatbox</h2>
+            <p style="font-style: italic; color: #a0be96; margin-bottom: 10px;">Updates from Daiwik:</p>
+            <p style="font-size: 14px;">"Version 6 is officially live! We have cleaner navigation grids, better security to prevent tracking, and the new interactive Royal Bot helper code attached to the front page."</p>
+        </div>
+    </aside>
+</div>
+
+<footer>
+    <p><strong>Created by:</strong> Daiwik Choudhuri | <strong>Edit Support:</strong> Nupur Choudhury</p>
+    <p style="font-size: 14px; margin-top: 10px; color: #888;">Powered by Scratch, Code.org, and Khan Academy frameworks.</p>
+</footer>
+
+</body>
+</html>
